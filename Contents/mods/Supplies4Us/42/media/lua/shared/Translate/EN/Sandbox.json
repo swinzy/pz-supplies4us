@@ -41,7 +41,7 @@
     "Sandbox_Supplies4Us_PlaneSafehouseDistance": "Plane crash: distance from safehouses",
     "Sandbox_Supplies4Us_PlaneSafehouseDistance_tooltip": "In tiles. 0: anywhere.",
     "Sandbox_Supplies4Us_PlaneZombies": "Plane crash: zombies",
-    "Sandbox_Supplies4Us_PlaneZombies_tooltip": "Multiplies the number of zombies.",
+    "Sandbox_Supplies4Us_PlaneZombies_tooltip": "Multiplies those who came to the noise, not the crew.",
     "Sandbox_Supplies4Us_PlaneLoot": "Plane crash: supplies",
     "Sandbox_Supplies4Us_PlaneLoot_tooltip": "Multiplies the chance of each item.",
     "Sandbox_Supplies4Us_PlaneVehicleChance": "Plane crash: vehicle on board",

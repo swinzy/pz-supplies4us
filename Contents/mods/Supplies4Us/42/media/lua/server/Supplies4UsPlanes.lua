@@ -37,6 +37,28 @@ local function getFires(event, flames, smoke)
     return fires
 end
 
+-- Each of them died in the crash or got up again. Returns the bodies and the zombies, for OpenSupplies.
+-- @param loot the list of what each body has
+-- @param at where the bodies lie
+local function getCrew(outfit, count, loot, at)
+    local corpses, zombies = {}, {}
+    for _ = 1, count do
+        if ZombRand(2) == 0 then
+            table.insert(corpses, { outfit = outfit, items = pickLoot(loot), blood = 10, at = at })
+        else
+            table.insert(zombies, { outfit = outfit, count = 1 })
+        end
+    end
+    return corpses, zombies
+end
+
+-- What the crew of a large plane had with them. Easier to carry away than a crate.
+local CREW_BAGS = {
+    "Base.Bag_ProtectiveCaseBulkyMilitary", "Base.Bag_ProtectiveCaseMilitary", "Base.Bag_ProtectiveCaseSmallMilitary",
+    "Base.Bag_ALICEpack_Army", "Base.Bag_Satchel_Military",
+}
+local CREW_SIZE = 4
+
 -- One kind of cargo for each plane.
 local CARGOES = { "planeMedical", "planeWeapons", "planeGoods", "planeParts" }
 
@@ -64,16 +86,24 @@ function Supplies4UsPlanes.getTransport(event)
             condition = ZombRand(10, 26), rust = ZombRandFloat(0.2, 0.5), fuel = 0,
         })
     end
+    local groundItems = { { items = pickLoot("planeDebris"), at = { along = -1, across = 3 }, scatter = true } }
+    for _, at in ipairs({ { along = 9, across = 3 }, { along = -2, across = -3 }, { along = 4, across = 4 } }) do
+        if #groundItems < 3 or ZombRand(2) == 0 then
+            table.insert(groundItems, { items = { { pickOne(CREW_BAGS), contains = pickLoot("planeBag") } }, at = at })
+        end
+    end
+    if ZombRand(2) == 0 then
+        table.insert(groundItems, { items = { { "Base.FirstAidKit_Military", contains = pickLoot("firstAidKit") } }, at = { along = 8, across = -3 } })
+    end
+    local corpses, zombies = getCrew("AirCrew", CREW_SIZE, "planeCrew", { along = 9, across = 4 })
+    -- Those who came to see what the noise was.
+    table.insert(zombies, { count = pickCount(10, 18) })
     return {
         vehicles = vehicles,
         supplies = supplies,
-        groundItems = { { items = pickLoot("planeDebris"), at = { along = -1, across = 3 }, scatter = true } },
-        corpses = { { outfit = "AirCrew", count = ZombRand(1, 3), items = pickLoot("planeCrew"), blood = 10, at = { along = 9, across = 4 } } },
-        zombies = {
-            { outfit = "AirCrew", count = ZombRand(1, 3) },
-            { outfit = "ArmyCamoGreen", count = pickCount(3, 6) },
-            { count = pickCount(8, 14) },
-        },
+        groundItems = groundItems,
+        corpses = corpses,
+        zombies = zombies,
         fires = getFires(event, {
             { look = "large", on = "front", at = { along = -1.9, across = -0.8, up = 2.6 } },
             { look = "small", on = "left", at = { along = -2.6, up = 0.7 } },
@@ -91,7 +121,7 @@ end
 local FLYERS = {
     -- Paid to take pictures from above and fly home. Hardly ever armed.
     {
-        outfit = "AirportWorkerTarmac", loot = "scout", body = "scoutBody", firstAid = "scoutFirstAid",
+        outfit = "AirportWorkerTarmac", loot = "scout", body = "scoutBody", firstAid = "firstAidKit",
         bags = { "Base.Flightcase", "Base.Bag_SatchelPhoto", "Base.Bag_ProtectiveCaseMilitary", "Base.Bag_ALICEpack_Army" },
     },
     -- Had no business here, but meant to land and look around. Came with a gun.
@@ -116,18 +146,20 @@ function Supplies4UsPlanes.getRecon(event)
     -- Two different ones of the bags.
     local first = ZombRand(#flyer.bags) + 1
     local second = (first + ZombRand(#flyer.bags - 1)) % #flyer.bags + 1
+    -- Nobody else came: a small plane does not make much noise.
+    local corpses, zombies = getCrew(flyer.outfit, ZombRand(1, 3), flyer.body, { along = 2, across = 3 })
     return {
         vehicles = {
             { id = "body", script = RECON, at = { angle = ZombRand(-10, 15) } },
             { id = "wing", script = RECON_WING, at = { along = -2, across = -4, angle = ZombRand(-65, -35) } },
         },
-        corpses = { { outfit = flyer.outfit, items = pickLoot(flyer.body), blood = 10, at = { along = 2, across = 3 } } },
+        corpses = corpses,
+        zombies = zombies,
         groundItems = {
             { items = { { flyer.bags[first], contains = inBags[1] } }, at = { along = -1, across = 3 } },
             { items = { { flyer.bags[second], contains = inBags[2] } }, at = { along = 3, across = -2 } },
             { items = around, at = { along = -3, across = 2 }, scatter = true },
         },
-        zombies = { { outfit = flyer.outfit, count = 1 }, { count = pickCount(2, 4) } },
         fires = getFires(event, {
             { look = "small", on = "body", at = { along = 0.7, across = -0.8, up = 1.2 } },
             { look = "small", on = "wing", at = { along = -1.6, up = 0.3 } },

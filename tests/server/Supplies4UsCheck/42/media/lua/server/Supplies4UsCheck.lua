@@ -29,11 +29,11 @@ Events.OnOpenSuppliesPlaced.Add(function(event, objects)
         if event.type == "Supplies4Us.FalseReport" then
             isComplete = #objects.vehicles == 0 and #objects.zombies >= 12
         elseif string.find(event.type, "Transport", 1, true) then
-            isComplete = #objects.vehicles >= 4 and #objects.containers >= 3 and #objects.corpses >= 1 and #objects.fires == 7
-                and #objects.zombies >= 12
+            isComplete = #objects.vehicles >= 4 and #objects.containers >= 3 and #objects.fires == 7
+                and #objects.corpses + #objects.zombies >= 14 and #objects.groundItems >= 2
         else
-            isComplete = #objects.vehicles == 2 and #objects.groundItems >= 2 and #objects.corpses == 1 and #objects.fires == 4
-                and #objects.zombies >= 3
+            isComplete = #objects.vehicles == 2 and #objects.groundItems >= 2 and #objects.fires == 4
+                and #objects.corpses + #objects.zombies >= 1 and #objects.corpses + #objects.zombies <= 2
         end
         local inside = ""
         for _, item in ipairs(objects.groundItems) do

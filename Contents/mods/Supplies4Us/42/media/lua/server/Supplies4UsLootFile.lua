@@ -13,8 +13,8 @@ local EXAMPLE_FILE = "loot.example.txt"
 local SECTIONS = {
     { "CarCrash", "carCrash" }, { "LostGroup", "group" },
     { "PlaneMedical", "planeMedical" }, { "PlaneWeapons", "planeWeapons" }, { "PlaneGoods", "planeGoods" },
-    { "PlaneParts", "planeParts" }, { "PlaneDebris", "planeDebris" }, { "PlaneCrew", "planeCrew" },
-    { "Scout", "scout" }, { "ScoutBody", "scoutBody" }, { "ScoutFirstAid", "scoutFirstAid" },
+    { "PlaneParts", "planeParts" }, { "PlaneDebris", "planeDebris" }, { "PlaneCrew", "planeCrew" }, { "PlaneBag", "planeBag" },
+    { "Scout", "scout" }, { "ScoutBody", "scoutBody" }, { "FirstAidKit", "firstAidKit" },
     { "Explorer", "explorer" }, { "ExplorerBody", "explorerBody" },
 }
 
@@ -26,9 +26,9 @@ local HELP = {
     "# Item = chance in percent, number of items. For example:",
     "#   Base.WaterBottle = 70, 1-3",
     "# PlaneMedical, PlaneWeapons, PlaneGoods and PlaneParts: a large plane carried one of these, in each of its crates.",
-    "# PlaneDebris lies around it. PlaneCrew is on the bodies. Scout or Explorer flew the small plane, with the",
+    "# PlaneDebris lies around it. PlaneCrew is on the bodies, PlaneBag in their bags. Scout or Explorer flew the small plane, with the",
     "# things of ScoutBody or ExplorerBody on them.",
-    "# ScoutFirstAid is in the first aid kit that a scout may have.",
+    "# FirstAidKit is in the military first aid kits.",
     "# A section that you leave out keeps the mod's own list. An empty section means no items.",
 }
 

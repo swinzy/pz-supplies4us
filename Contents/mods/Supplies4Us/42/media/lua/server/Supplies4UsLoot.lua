@@ -69,9 +69,17 @@ Supplies4UsLoot = {
     planeDebris = {
         { "Base.ScrapMetal", 80, 2, 6 }, { "Base.SmallSheetMetal", 50, 1, 3 }, { "Base.Extinguisher", 50, 1, 1 },
         { "Base.DuctTape", 35, 1, 2 }, { "Base.Tarp", 30, 1, 1 }, { "Base.WaterRationCan", 35, 1, 3 },
-        { "Base.SleepingBag_Green_Packed", 20, 1, 1 }, { "Base.Bag_ProtectiveCaseSmallMilitary", 30, 1, 1 },
+        { "Base.SleepingBag_Green_Packed", 20, 1, 1 },
         { "Base.Clipboard", 35, 1, 1 }, { "Base.Headphones", 30, 1, 1 }, { "Base.ManPackRadio", 8, 1, 1 },
         { "Base.Rope", 25, 1, 1 },
+    },
+    -- In the bags of the crew.
+    planeBag = {
+        { "Base.WaterRationCan", 60, 1, 3 }, { "Base.BeefJerky", 40, 1, 2 }, { "Base.GranolaBar", 45, 1, 4 },
+        { "Base.HandTorch", 50, 1, 1 }, { "Base.Battery", 50, 1, 4 }, { "Base.WalkieTalkie5", 35, 1, 1 },
+        { "Base.AlcoholBandage", 40, 1, 3 }, { "Base.Map", 40, 1, 1 }, { "Base.CompassDirectional", 30, 1, 1 },
+        { "Base.Pistol", 15, 1, 1 }, { "Base.9mmClip", 25, 1, 2 }, { "Base.FightingKnife", 20, 1, 1 },
+        { "Base.Rope", 25, 1, 1 }, { "Base.DuctTape", 30, 1, 1 }, { "Base.Screwdriver", 30, 1, 1 },
     },
     -- On the bodies.
     planeCrew = {
@@ -94,7 +102,7 @@ Supplies4UsLoot = {
         { "Base.Glasses_Aviators", 40, 1, 1 }, { "Base.HandTorch", 35, 1, 1 }, { "Base.Lighter", 25, 1, 1 },
         { "Base.Notebook", 30, 1, 1 }, { "Base.Pen", 30, 1, 1 }, { "Base.Photo", 25, 1, 1 },
     },
-    scoutFirstAid = {
+    firstAidKit = {
         { "Base.AlcoholBandage", 90, 2, 4 }, { "Base.Disinfectant", 60, 1, 1 }, { "Base.SutureNeedle", 60, 1, 3 },
         { "Base.Antibiotics", 40, 1, 2 }, { "Base.Pills", 50, 1, 1 }, { "Base.Tweezers", 40, 1, 1 },
     },

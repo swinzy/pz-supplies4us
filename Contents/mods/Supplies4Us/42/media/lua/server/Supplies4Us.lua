@@ -179,11 +179,14 @@ local planes = { Transport = Supplies4UsPlanes.getTransport, Recon = Supplies4Us
 
 local function getPlanePlace() return getPlace("Plane") end
 
--- Everybody hears it when it happens. The dead nearby follow when the place is loaded, as if they had heard it too.
-local function getPlaneSounds()
-    local sounds = { { when = "placed", attracts = 80 } }
+-- Everybody hears it when it happens. After a large plane, the dead nearby follow when the place is loaded, as if they
+-- had heard it too. A small one makes less noise.
+local function getPlaneSounds(plane)
+    local isLarge = plane == "Transport"
+    local sounds = {}
+    if isLarge then table.insert(sounds, { when = "placed", attracts = 80 }) end
     if getOptions().PlaneSound then
-        table.insert(sounds, { sound = "PipeBombExplode", when = "started", distance = "all" })
+        table.insert(sounds, { sound = "PipeBombExplode", when = "started", distance = "all", volume = isLarge and 1 or 0.6 })
     end
     return sounds
 end
@@ -197,7 +200,7 @@ OpenSupplies.register("Supplies4Us.PlaneCrash", {
     what = function(event)
         return (event.data and planes[event.data.plane] or planes.Recon)(event)
     end,
-    sounds = getPlaneSounds,
+    sounds = function(event) return getPlaneSounds(event.data and event.data.plane) end,
     announce = "crash",
 })
 
@@ -205,7 +208,7 @@ for name, getContents in pairs(planes) do
     OpenSupplies.register("Supplies4Us.PlaneCrash." .. name, {
         where = getPlanePlace,
         what = getContents,
-        sounds = getPlaneSounds,
+        sounds = function() return getPlaneSounds(name) end,
         announce = "crash",
     })
 end

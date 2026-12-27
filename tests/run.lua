@@ -185,7 +185,8 @@ end
 local guns = { Survey = 0, Explore = 0 }
 for _ = 1, 2000 do
     local contents = plane.what({ worldHours = 100, data = { plane = "Recon" } })
-    local who = contents.corpses[1].outfit == "Camper" and "Explore" or "Survey"
+    local first = contents.corpses[1] or contents.zombies[1]
+    local who = first.outfit == "Camper" and "Explore" or "Survey"
     local hasGun = false
     local function look(items)
         for _, item in ipairs(items) do
@@ -193,11 +194,25 @@ for _ = 1, 2000 do
             if item.contains then look(item.contains) end
         end
     end
-    look(contents.corpses[1].items)
+    for _, corpse in ipairs(contents.corpses) do look(corpse.items) end
     for _, group in ipairs(contents.groundItems) do look(group.items) end
     if hasGun then guns[who] = guns[who] + 1 end
 end
 check("explorers are armed, scouts hardly ever: " .. guns.Explore .. ", " .. guns.Survey, guns.Explore > 500 and guns.Survey < 200)
+local crews, isQuiet = {}, true
+for _ = 1, 500 do
+    local contents = plane.what({ worldHours = 100, data = { plane = "Transport" } })
+    if #contents.corpses + #contents.zombies ~= 5 then crews.wrong = true end
+    crews[#contents.corpses] = true
+    contents = plane.what({ worldHours = 100, data = { plane = "Recon" } })
+    for _, group in ipairs(contents.zombies) do if not group.outfit then isQuiet = false end end
+    if #contents.corpses + #contents.zombies > 2 or #contents.corpses + #contents.zombies < 1 then crews.wrong = true end
+end
+check("a crew of four, from all dead to all risen", not crews.wrong and crews[0] and crews[4])
+check("nobody comes to a small plane", isQuiet)
 check("two different bags", isDifferent)
-check("the explosion can be turned off", #plane.sounds() == 2 and (function() options.PlaneSound = false return #plane.sounds() end)() == 1)
+local function countSounds(kind) return #plane.sounds({ data = { plane = kind } }) end
+check("a large plane attracts the dead, a small one does not", countSounds("Transport") == 2 and countSounds("Recon") == 1)
+options.PlaneSound = false
+check("the explosion can be turned off", countSounds("Transport") == 1 and countSounds("Recon") == 0)
 if failed > 0 then os.exit(1) end
