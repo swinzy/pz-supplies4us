@@ -36,7 +36,7 @@ We have begun our descent. It was a little quicker than planned. Please remain s
 ## Questions we cannot answer
 
 - **Where were you going?** I am not at liberty to say.
-- **Will we call for help?** We will. You are sure to hear about us in the news, on TV and radio. Whether anybody comes is another matter.
+- **Will we call for help?** We will. You are sure to hear about us in the news, on TV and radio (with [State Emergency Network](https://steamcommunity.com/sharedfiles/filedetails/?id=3863207125)). Whether anybody comes is another matter.
 - **Is somebody coming to help?** Thank you for flying with us.
 
 ## Timetable
@@ -79,7 +79,7 @@ It counts for the next event, without a restart. Sections that you leave out kee
 
 An admin can start each event by hand: right-click on the world, then **OpenSupplies**.
 
-**False reports:** from day 60 on, mods that announce crashes, such as a radio station, are told of some that never happened. Only zombies are there. Without such a mod, nobody hears of them. They can be turned off.
+**False reports:** from day 60 on, mods that announce crashes, such as [State Emergency Network](https://steamcommunity.com/sharedfiles/filedetails/?id=3863207125), are told of some that never happened. Only zombies are there. Without such a mod, nobody hears of them. They can be turned off.
 
 ## For modders
 

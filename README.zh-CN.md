@@ -36,7 +36,7 @@
 ## 恕我们无法回答的问题
 
 - **你们本来要去哪？** 我无权透露。
-- **我们会报警吗？** 会的。您肯定能在电视和收音机的新闻里听到我们。至于有没有人来，那就不好说了。
+- **我们会报警吗？** 会的。您肯定能在电视和收音机的新闻里听到我们（需要 [State Emergency Network](https://steamcommunity.com/sharedfiles/filedetails/?id=3863207125)）。至于有没有人来，那就不好说了。
 - **会有人来救我们吗？** 感谢您搭乘本次航班。
 
 ## 时刻表
@@ -79,7 +79,7 @@ Base.Antibiotics = 45, 1-3
 
 管理员可以手动触发每种事件：右键点地面，选 **OpenSupplies**。
 
-**虚假报告：** 从第 60 天起，会播报坠机的 mod（比如电台）会收到一些从未发生的坠机，那里只有僵尸。没装这类 mod 就不会有人知道。可以关掉。
+**虚假报告：** 从第 60 天起，会播报坠机的 mod（比如 [State Emergency Network](https://steamcommunity.com/sharedfiles/filedetails/?id=3863207125)）会收到一些从未发生的坠机，那里只有僵尸。没装这类 mod 就不会有人知道。可以关掉。
 
 ## 给 mod 作者
 

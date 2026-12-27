@@ -22,7 +22,7 @@ description=
 description=[h1]Questions we cannot answer[/h1]
 description=[list]
 description=[*] [b]Where were you going?[/b] I am not at liberty to say.
-description=[*] [b]Will we call for help?[/b] We will. You are sure to hear about us in the news, on TV and radio. Whether anybody comes is another matter.
+description=[*] [b]Will we call for help?[/b] We will. You are sure to hear about us in the news, on TV and radio (with [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3863207125]State Emergency Network[/url]). Whether anybody comes is another matter.
 description=[/list]
 description=
 description=[h1]The small print[/h1]
@@ -59,7 +59,7 @@ description=
 description=[h1]恕我们无法回答的问题[/h1]
 description=[list]
 description=[*] [b]你们本来要去哪？[/b]我无权透露。
-description=[*] [b]我们会报警吗？[/b]会的。您肯定能在电视和收音机的新闻里听到我们。至于有没有人来，那就不好说了。
+description=[*] [b]我们会报警吗？[/b]会的。您肯定能在电视和收音机的新闻里听到我们（需要 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3863207125]State Emergency Network[/url]）。至于有没有人来，那就不好说了。
 description=[/list]
 description=
 description=[h1]小字条款[/h1]
