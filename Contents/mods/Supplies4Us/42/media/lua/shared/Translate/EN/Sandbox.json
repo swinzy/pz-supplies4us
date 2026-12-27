@@ -31,7 +31,7 @@
     "Sandbox_Supplies4Us_PlaneDays": "Plane crash: days between",
     "Sandbox_Supplies4Us_PlaneDays_tooltip": "Average days between crashes until day 20. 0: none.",
     "Sandbox_Supplies4Us_PlaneDaysLate": "Plane crash: days between, at the end",
-    "Sandbox_Supplies4Us_PlaneDaysLate_tooltip": "Reached slowly until the late day. No planes after that.",
+    "Sandbox_Supplies4Us_PlaneDaysLate_tooltip": "Reached slowly until the late day. No planes after that. 0: the first interval stays.",
     "Sandbox_Supplies4Us_TransportChance": "Plane crash: large planes",
     "Sandbox_Supplies4Us_TransportChance_tooltip": "How many of the crashes, in percent. The others are small planes.",
     "Sandbox_Supplies4Us_PlaneZones": "Plane crash: zones",

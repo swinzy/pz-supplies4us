@@ -16,8 +16,8 @@
     "Sandbox_Supplies4Us_SurvivorBuildingDistance_tooltip": "单位：格。0：不限制。",
     "Sandbox_Supplies4Us_SurvivorSafehouseDistance": "幸存者：离安全屋的距离",
     "Sandbox_Supplies4Us_SurvivorSafehouseDistance_tooltip": "单位：格。0：不限制。",
-    "Sandbox_Supplies4Us_SurvivorZombies": "幸存者：丧尸数量倍数",
-    "Sandbox_Supplies4Us_SurvivorZombies_tooltip": "丧尸数量的倍数，至少留一只。",
+    "Sandbox_Supplies4Us_SurvivorZombies": "幸存者：僵尸数量倍数",
+    "Sandbox_Supplies4Us_SurvivorZombies_tooltip": "僵尸数量的倍数，至少留一只。",
     "Sandbox_Supplies4Us_SurvivorLoot": "幸存者：物品数量倍数",
     "Sandbox_Supplies4Us_SurvivorLoot_tooltip": "每样物品出现机会的倍数。",
     "Sandbox_Supplies4Us_CrashVehicles": "车祸：车辆",
@@ -31,7 +31,7 @@
     "Sandbox_Supplies4Us_PlaneDays": "坠机：平均间隔（天）",
     "Sandbox_Supplies4Us_PlaneDays_tooltip": "第 20 天以前，平均每隔几天发生一次。0：不发生。",
     "Sandbox_Supplies4Us_PlaneDaysLate": "坠机：末期平均间隔（天）",
-    "Sandbox_Supplies4Us_PlaneDaysLate_tooltip": "到后期开始日逐渐变成这个间隔，之后不再坠机。",
+    "Sandbox_Supplies4Us_PlaneDaysLate_tooltip": "到后期开始日逐渐变成这个间隔，之后不再坠机。0：间隔一直不变。",
     "Sandbox_Supplies4Us_TransportChance": "坠机：运输机的比例",
     "Sandbox_Supplies4Us_TransportChance_tooltip": "百分比。其余的是小飞机。",
     "Sandbox_Supplies4Us_PlaneZones": "坠机：区域类型",
@@ -40,8 +40,8 @@
     "Sandbox_Supplies4Us_PlaneBuildingDistance_tooltip": "单位：格。0：不限制。",
     "Sandbox_Supplies4Us_PlaneSafehouseDistance": "坠机：离安全屋的距离",
     "Sandbox_Supplies4Us_PlaneSafehouseDistance_tooltip": "单位：格。0：不限制。",
-    "Sandbox_Supplies4Us_PlaneZombies": "坠机：丧尸数量倍数",
-    "Sandbox_Supplies4Us_PlaneZombies_tooltip": "被声音引来的丧尸数量的倍数，不含机组。",
+    "Sandbox_Supplies4Us_PlaneZombies": "坠机：僵尸数量倍数",
+    "Sandbox_Supplies4Us_PlaneZombies_tooltip": "被声音引来的僵尸数量的倍数，不含机组。",
     "Sandbox_Supplies4Us_PlaneLoot": "坠机：物品数量倍数",
     "Sandbox_Supplies4Us_PlaneLoot_tooltip": "每样物品出现机会的倍数。",
     "Sandbox_Supplies4Us_PlaneVehicleChance": "坠机：运输机带车的机会",
@@ -51,5 +51,5 @@
     "Sandbox_Supplies4Us_PlaneSound": "坠机：爆炸声",
     "Sandbox_Supplies4Us_PlaneSound_tooltip": "所有玩家不论多远都能听到。",
     "Sandbox_Supplies4Us_FalseReportDays": "虚假坠机报告：平均间隔（天）",
-    "Sandbox_Supplies4Us_FalseReportDays_tooltip": "从后期开始，给会播报坠机的 mod 用，那里只有丧尸。0：没有。"
+    "Sandbox_Supplies4Us_FalseReportDays_tooltip": "从后期开始，给会播报坠机的 mod 用，那里只有僵尸。0：没有。"
 }
