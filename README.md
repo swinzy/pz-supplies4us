@@ -9,6 +9,10 @@
   <img src="preview.png" alt="Supplies4Us" width="240">
 </p>
 
+<p align="center">
+  <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3864607331"><img src="https://img.shields.io/badge/Steam_Workshop-Subscribe-2a475e?style=for-the-badge" alt="Steam Workshop: Subscribe"></a>
+</p>
+
 <h3 align="center">Good evening, this is your captain speaking.</h3>
 
 ## Planes crash, survivors crash, and everything they carried is yours, if you reach it before the dead do.
@@ -88,4 +92,6 @@ Want other events? Do not change this mod, write one of your own with [OpenSuppl
 
 The code and the plane models: [MIT](LICENSE). The poster, the icon and their scripts are not: see [LICENSE-ARTWORK.md](LICENSE-ARTWORK.md). No game art is used.
 
+- [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3864607331)
+- Workshop ID: `3864607331`
 - Mod ID: `Supplies4Us`

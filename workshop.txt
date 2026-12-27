@@ -1,4 +1,5 @@
 version=1
+id=3864607331
 title=Supplies4Us
 description=[h1]Planes crash, survivors crash, and everything they carried is yours, if you reach it before the dead do.[/h1]
 description=Good evening, this is your captain speaking. We have begun our descent. It was a little quicker than planned. Please remain seated until the aircraft has come to a complete stop, in several pieces, in a field.
@@ -71,5 +72,5 @@ description=[*] 飞行途中请勿卸载：残骸可能会变成别的烧毁车�
 description=[/list]
 description=
 description=源码： https://github.com/swinzy/pz-supplies4us 。代码许可证：MIT。海报和图标保留所有权利。
-tags=Build 42;Items;Multiplayer;Silly/Fun;Vehicles
-visibility=private
+tags=Build 42;Balance;Items;Multiplayer;Realistic;Silly/Fun;Vehicles;QoL
+visibility=public

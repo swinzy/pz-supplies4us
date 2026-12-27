@@ -9,6 +9,10 @@
   <img src="preview.png" alt="Supplies4Us" width="240">
 </p>
 
+<p align="center">
+  <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3864607331"><img src="https://img.shields.io/badge/Steam_%E5%88%9B%E6%84%8F%E5%B7%A5%E5%9D%8A-%E8%AE%A2%E9%98%85-2a475e?style=for-the-badge" alt="Steam 创意工坊: 订阅"></a>
+</p>
+
 <h3 align="center">女士们先生们，晚上好，我是本次航班的机长。</h3>
 
 ## 飞机会坠毁，幸存者会出车祸，他们带的东西都归你，前提是你赶在僵尸前面。
@@ -88,4 +92,6 @@ Base.Antibiotics = 45, 1-3
 
 代码和飞机模型：[MIT](LICENSE)。海报、图标和生成它们的脚本除外，见 [LICENSE-ARTWORK.md](LICENSE-ARTWORK.md)。没有使用任何游戏素材。
 
+- [Steam 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3864607331)
+- 创意工坊 ID：`3864607331`
 - 模组 ID：`Supplies4Us`
