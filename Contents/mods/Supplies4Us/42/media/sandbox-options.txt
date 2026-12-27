@@ -1,0 +1,133 @@
+VERSION = 1,
+
+option Supplies4Us.CarCrashDays
+{
+	type = double,
+	min = 0,
+	max = 365,
+	default = 3,
+	page = Supplies4Us,
+	translation = Supplies4Us_CarCrashDays,
+}
+
+option Supplies4Us.CarCrashDaysLate
+{
+	type = double,
+	min = 0,
+	max = 365,
+	default = 4.5,
+	page = Supplies4Us,
+	translation = Supplies4Us_CarCrashDaysLate,
+}
+
+option Supplies4Us.GroupDays
+{
+	type = double,
+	min = 0,
+	max = 365,
+	default = 6,
+	page = Supplies4Us,
+	translation = Supplies4Us_GroupDays,
+}
+
+option Supplies4Us.GroupDaysLate
+{
+	type = double,
+	min = 0,
+	max = 365,
+	default = 9,
+	page = Supplies4Us,
+	translation = Supplies4Us_GroupDaysLate,
+}
+
+option Supplies4Us.LateDay
+{
+	type = integer,
+	min = 1,
+	max = 3650,
+	default = 60,
+	page = Supplies4Us,
+	translation = Supplies4Us_LateDay,
+}
+
+option Supplies4Us.SurvivorZones
+{
+	type = string,
+	default = Nav,
+	page = Supplies4Us,
+	translation = Supplies4Us_SurvivorZones,
+}
+
+option Supplies4Us.SurvivorBuildingDistance
+{
+	type = integer,
+	min = 0,
+	max = 500,
+	default = 5,
+	page = Supplies4Us,
+	translation = Supplies4Us_SurvivorBuildingDistance,
+}
+
+option Supplies4Us.SurvivorSafehouseDistance
+{
+	type = integer,
+	min = 0,
+	max = 500,
+	default = 50,
+	page = Supplies4Us,
+	translation = Supplies4Us_SurvivorSafehouseDistance,
+}
+
+option Supplies4Us.SurvivorZombies
+{
+	type = double,
+	min = 0,
+	max = 10,
+	default = 1,
+	page = Supplies4Us,
+	translation = Supplies4Us_SurvivorZombies,
+}
+
+option Supplies4Us.SurvivorLoot
+{
+	type = double,
+	min = 0,
+	max = 10,
+	default = 1,
+	page = Supplies4Us,
+	translation = Supplies4Us_SurvivorLoot,
+}
+
+option Supplies4Us.CrashVehicles
+{
+	type = string,
+	default = Base.CarNormal=4;Base.SmallCar=4;Base.SmallCar02=3;Base.CarStationWagon=3;Base.CarStationWagon2=2;Base.ModernCar=2;Base.SUV=2;Base.PickUpTruck=2;Base.OffRoad=1,
+	page = Supplies4Us,
+	translation = Supplies4Us_CrashVehicles,
+}
+
+option Supplies4Us.GroupVehicles
+{
+	type = string,
+	default = Base.VanSeats=4;Base.Van=4;Base.StepVan=2;Base.SUV=2;Base.CarStationWagon=2;Base.PickUpVan=1,
+	page = Supplies4Us,
+	translation = Supplies4Us_GroupVehicles,
+}
+
+option Supplies4Us.SideCrashChance
+{
+	type = double,
+	min = 0,
+	max = 100,
+	default = 50,
+	page = Supplies4Us,
+	translation = Supplies4Us_SideCrashChance,
+}
+
+option Supplies4Us.CrashSound
+{
+	type = boolean,
+	default = true,
+	page = Supplies4Us,
+	translation = Supplies4Us_CrashSound,
+}

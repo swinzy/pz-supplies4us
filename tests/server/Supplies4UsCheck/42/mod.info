@@ -1,0 +1,5 @@
+name=Supplies4Us server check
+id=Supplies4UsCheck
+description=Starts many events. Used by tests/server/run.sh only.
+modversion=0.1.0
+versionMin=42.23.0

@@ -1,0 +1,6 @@
+name=Supplies4Us
+id=Supplies4Us
+description=Survivors tried to leave, and did not make it. Find what they left on the roads.
+require=\OpenSupplies
+modversion=0.1.0
+versionMin=42.23.0
