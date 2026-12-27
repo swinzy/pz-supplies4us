@@ -32,6 +32,7 @@ We have begun our descent. It was a little quicker than planned. Please remain s
 ## Questions we cannot answer
 
 - **Where were you going?** I am not at liberty to say.
+- **Will we call for help?** We will. You are sure to hear about us in the news, on TV and radio. Whether anybody comes is another matter.
 - **Is somebody coming to help?** Thank you for flying with us.
 
 ## Timetable
