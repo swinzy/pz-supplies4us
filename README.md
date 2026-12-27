@@ -27,7 +27,7 @@ We have begun our descent. It was a little quicker than planned. Please remain s
 - **You will hear us.** Everybody does, wherever they are. The sound comes from the right direction.
 - **You will see us.** Black smoke stands over the wreck. It burns for a day and smokes for two.
 - **Mind the step.** The flames are for the atmosphere and hurt nobody. We cannot say the same of the crew.
-- **Baggage claim** is open for ten days, or for five after the first visitor. What nobody touched is then gone. Wrecks and vehicles stay.
+- **Baggage claim** is open for ten days, or for five after the first visitor. After that... I thought those supplies were 4 us? Wrecks and vehicles stay.
 
 ## Questions we cannot answer
 
