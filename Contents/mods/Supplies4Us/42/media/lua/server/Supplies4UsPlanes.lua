@@ -58,6 +58,7 @@ local CREW_BAGS = {
     "Base.Bag_ALICEpack_Army", "Base.Bag_Satchel_Military",
 }
 local CREW_SIZE = 4
+local SOLDIERS = 4
 
 -- One kind of cargo for each plane.
 local CARGOES = { "planeMedical", "planeWeapons", "planeGoods", "planeParts" }
@@ -96,6 +97,8 @@ function Supplies4UsPlanes.getTransport(event)
         table.insert(groundItems, { items = { { "Base.FirstAidKit_Military", contains = pickLoot("firstAidKit") } }, at = { along = 8, across = -3 } })
     end
     local corpses, zombies = getCrew("AirCrew", CREW_SIZE, "planeCrew", { along = 9, across = 4 })
+    -- Some planes had soldiers on board, always a whole team.
+    if ZombRand(2) == 0 then table.insert(zombies, { outfit = "ArmyCamoGreen", count = SOLDIERS }) end
     -- Those who came to see what the noise was.
     table.insert(zombies, { count = pickCount(10, 18) })
     return {

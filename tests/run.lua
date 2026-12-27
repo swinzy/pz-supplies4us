@@ -199,16 +199,23 @@ for _ = 1, 2000 do
     if hasGun then guns[who] = guns[who] + 1 end
 end
 check("explorers are armed, scouts hardly ever: " .. guns.Explore .. ", " .. guns.Survey, guns.Explore > 500 and guns.Survey < 200)
-local crews, isQuiet = {}, true
+local crews, teams, isQuiet = {}, {}, true
 for _ = 1, 500 do
     local contents = plane.what({ worldHours = 100, data = { plane = "Transport" } })
-    if #contents.corpses + #contents.zombies ~= 5 then crews.wrong = true end
+    local crew, soldiers = #contents.corpses, 0
+    for _, group in ipairs(contents.zombies) do
+        if group.outfit == "AirCrew" then crew = crew + group.count end
+        if group.outfit == "ArmyCamoGreen" then soldiers = soldiers + group.count end
+    end
+    if crew ~= 4 then crews.wrong = true end
+    teams[soldiers] = (teams[soldiers] or 0) + 1
     crews[#contents.corpses] = true
     contents = plane.what({ worldHours = 100, data = { plane = "Recon" } })
     for _, group in ipairs(contents.zombies) do if not group.outfit then isQuiet = false end end
     if #contents.corpses + #contents.zombies > 2 or #contents.corpses + #contents.zombies < 1 then crews.wrong = true end
 end
 check("a crew of four, from all dead to all risen", not crews.wrong and crews[0] and crews[4])
+check("four soldiers or none", teams[0] > 200 and teams[4] > 200 and teams[0] + teams[4] == 500)
 check("nobody comes to a small plane", isQuiet)
 check("two different bags", isDifferent)
 local function countSounds(kind) return #plane.sounds({ data = { plane = kind } }) end
