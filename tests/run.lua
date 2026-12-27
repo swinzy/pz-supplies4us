@@ -212,14 +212,15 @@ for _ = 1, 500 do
     crews[#contents.corpses] = true
     contents = plane.what({ worldHours = 100, data = { plane = "Recon" } })
     for _, group in ipairs(contents.zombies) do if not group.outfit then isQuiet = false end end
-    if #contents.corpses + #contents.zombies > 2 or #contents.corpses + #contents.zombies < 1 then crews.wrong = true end
+    if #contents.corpses + #contents.zombies > 3 or #contents.corpses + #contents.zombies < 1 then crews.wrong = true end
 end
 check("a crew of four, from all dead to all risen", not crews.wrong and crews[0] and crews[4])
 check("four soldiers or none", teams[0] > 200 and teams[4] > 200 and teams[0] + teams[4] == 500)
 check("nobody comes to a small plane", isQuiet)
 check("two different bags", isDifferent)
 local function countSounds(kind) return #plane.sounds({ data = { plane = kind } }) end
-check("a large plane attracts the dead, a small one does not", countSounds("Transport") == 2 and countSounds("Recon") == 1)
+local function getReach(kind) return plane.sounds({ data = { plane = kind } })[1].attracts end
+check("a large plane attracts the dead from farther", countSounds("Transport") == 2 and countSounds("Recon") == 2 and getReach("Transport") > getReach("Recon"))
 options.PlaneSound = false
-check("the explosion can be turned off", countSounds("Transport") == 1 and countSounds("Recon") == 0)
+check("the explosion can be turned off", countSounds("Transport") == 1 and countSounds("Recon") == 1)
 if failed > 0 then os.exit(1) end

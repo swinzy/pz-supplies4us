@@ -179,12 +179,11 @@ local planes = { Transport = Supplies4UsPlanes.getTransport, Recon = Supplies4Us
 
 local function getPlanePlace() return getPlace("Plane") end
 
--- Everybody hears it when it happens. After a large plane, the dead nearby follow when the place is loaded, as if they
--- had heard it too. A small one makes less noise.
+-- Everybody hears it when it happens. The dead that are nearby follow when the place is loaded, as if they had heard it
+-- too. A small plane makes less noise.
 local function getPlaneSounds(plane)
     local isLarge = plane == "Transport"
-    local sounds = {}
-    if isLarge then table.insert(sounds, { when = "placed", attracts = 80 }) end
+    local sounds = { { when = "placed", attracts = isLarge and 80 or 40 } }
     if getOptions().PlaneSound then
         table.insert(sounds, { sound = "PipeBombExplode", when = "started", distance = "all", volume = isLarge and 1 or 0.6 })
     end

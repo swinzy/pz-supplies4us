@@ -33,7 +33,7 @@ Events.OnOpenSuppliesPlaced.Add(function(event, objects)
                 and #objects.corpses + #objects.zombies >= 14 and #objects.groundItems >= 2
         else
             isComplete = #objects.vehicles == 2 and #objects.groundItems >= 2 and #objects.fires == 4
-                and #objects.corpses + #objects.zombies >= 1 and #objects.corpses + #objects.zombies <= 2
+                and #objects.corpses + #objects.zombies >= 1 and #objects.corpses + #objects.zombies <= 3
         end
         local inside = ""
         for _, item in ipairs(objects.groundItems) do

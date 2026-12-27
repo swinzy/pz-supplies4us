@@ -150,7 +150,7 @@ function Supplies4UsPlanes.getRecon(event)
     local first = ZombRand(#flyer.bags) + 1
     local second = (first + ZombRand(#flyer.bags - 1)) % #flyer.bags + 1
     -- Nobody else came: a small plane does not make much noise.
-    local corpses, zombies = getCrew(flyer.outfit, ZombRand(1, 3), flyer.body, { along = 2, across = 3 })
+    local corpses, zombies = getCrew(flyer.outfit, ZombRand(1, 4), flyer.body, { along = 2, across = 3 })
     return {
         vehicles = {
             { id = "body", script = RECON, at = { angle = ZombRand(-10, 15) } },
