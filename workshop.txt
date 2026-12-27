@@ -27,7 +27,7 @@ description=
 description=[h1]The small print[/h1]
 description=[list]
 description=[*] For Build 42 (42.23.0 or newer). Single player and multiplayer. Works in existing saves.
-description=[*] [b]Needs OpenSupplies[/b], see the required items. The server and every player need both.
+description=[*] [b]Needs [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3864604039]OpenSupplies[/url][/b]. The server and every player need both.
 description=[*] A plane every 3 days on average, fewer later, none after day 60. All of it can be changed in the sandbox options.
 description=[*] Server owners can write their own lists of items.
 description=[*] Do not remove the mod during the flight: wrecks may turn into other burnt vehicles.
@@ -64,7 +64,7 @@ description=
 description=[h1]小字条款[/h1]
 description=[list]
 description=[*] 适用于 Build 42（42.23.0 或更新）。单人、多人都可以，旧存档也能用。
-description=[*] [b]需要 OpenSupplies[/b]，见右侧的必需物品。服务器和每个玩家都要装这两个模组。
+description=[*] [b]需要 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3864604039]OpenSupplies[/url][/b]。服务器和每个玩家都要装这两个模组。
 description=[*] 平均 3 天一架飞机，之后越来越少，第 60 天起不再有。这些都能在沙盒选项里改。
 description=[*] 服主可以自己写物品清单。
 description=[*] 飞行途中请勿卸载：残骸可能会变成别的烧毁车辆。

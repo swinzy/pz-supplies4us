@@ -48,7 +48,7 @@ These are averages. Planes come down in open fields, away from buildings and saf
 ## The small print
 
 - For Build 42 (42.23.0 or newer). Single player and multiplayer.
-- Needs [OpenSupplies](https://github.com/swinzy/pz-open-supplies), which does the work. We only fly.
+- Needs [OpenSupplies](https://steamcommunity.com/sharedfiles/filedetails/?id=3864604039), which does the work. We only fly.
 - Multiplayer: the server and every player need both mods.
 - Can be added to an existing save.
 - In the game: English and Simplified Chinese.

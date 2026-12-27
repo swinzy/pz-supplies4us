@@ -48,7 +48,7 @@
 ## 小字条款
 
 - 适用于 Build 42（42.23.0 或更新）。单人、多人都可以。
-- 需要 [OpenSupplies](https://github.com/swinzy/pz-open-supplies)，活都是它干的，我们只负责飞。
+- 需要 [OpenSupplies](https://steamcommunity.com/sharedfiles/filedetails/?id=3864604039)，活都是它干的，我们只负责飞。
 - 多人游戏：服务器和每个玩家都要装这两个 mod。
 - 可以中途加进已有的存档。
 - 游戏内支持英文和简体中文。
