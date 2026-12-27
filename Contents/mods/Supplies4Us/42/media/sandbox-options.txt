@@ -131,3 +131,119 @@ option Supplies4Us.CrashSound
 	page = Supplies4Us,
 	translation = Supplies4Us_CrashSound,
 }
+
+option Supplies4Us.PlaneDays
+{
+	type = double,
+	min = 0,
+	max = 365,
+	default = 3,
+	page = Supplies4Us,
+	translation = Supplies4Us_PlaneDays,
+}
+
+option Supplies4Us.PlaneDaysLate
+{
+	type = double,
+	min = 0,
+	max = 365,
+	default = 8,
+	page = Supplies4Us,
+	translation = Supplies4Us_PlaneDaysLate,
+}
+
+option Supplies4Us.TransportChance
+{
+	type = double,
+	min = 0,
+	max = 100,
+	default = 35,
+	page = Supplies4Us,
+	translation = Supplies4Us_TransportChance,
+}
+
+option Supplies4Us.PlaneZones
+{
+	type = string,
+	default = FarmLand,
+	page = Supplies4Us,
+	translation = Supplies4Us_PlaneZones,
+}
+
+option Supplies4Us.PlaneBuildingDistance
+{
+	type = integer,
+	min = 0,
+	max = 500,
+	default = 30,
+	page = Supplies4Us,
+	translation = Supplies4Us_PlaneBuildingDistance,
+}
+
+option Supplies4Us.PlaneSafehouseDistance
+{
+	type = integer,
+	min = 0,
+	max = 500,
+	default = 100,
+	page = Supplies4Us,
+	translation = Supplies4Us_PlaneSafehouseDistance,
+}
+
+option Supplies4Us.PlaneZombies
+{
+	type = double,
+	min = 0,
+	max = 10,
+	default = 1,
+	page = Supplies4Us,
+	translation = Supplies4Us_PlaneZombies,
+}
+
+option Supplies4Us.PlaneLoot
+{
+	type = double,
+	min = 0,
+	max = 10,
+	default = 1,
+	page = Supplies4Us,
+	translation = Supplies4Us_PlaneLoot,
+}
+
+option Supplies4Us.PlaneVehicleChance
+{
+	type = double,
+	min = 0,
+	max = 100,
+	default = 15,
+	page = Supplies4Us,
+	translation = Supplies4Us_PlaneVehicleChance,
+}
+
+option Supplies4Us.PlaneFireHours
+{
+	type = double,
+	min = 0,
+	max = 720,
+	default = 24,
+	page = Supplies4Us,
+	translation = Supplies4Us_PlaneFireHours,
+}
+
+option Supplies4Us.PlaneSound
+{
+	type = boolean,
+	default = true,
+	page = Supplies4Us,
+	translation = Supplies4Us_PlaneSound,
+}
+
+option Supplies4Us.FalseReportDays
+{
+	type = double,
+	min = 0,
+	max = 365,
+	default = 10,
+	page = Supplies4Us,
+	translation = Supplies4Us_FalseReportDays,
+}

@@ -1,0 +1,45 @@
+module Base
+{
+    model Supplies4Us_TransportFront
+    {
+        mesh = vehicles/Supplies4Us_TransportFront,
+        shader = vehicle,
+        static = true,
+        scale = 1.0,
+    }
+    model Supplies4Us_TransportTail
+    {
+        mesh = vehicles/Supplies4Us_TransportTail,
+        shader = vehicle,
+        static = true,
+        scale = 1.0,
+    }
+    model Supplies4Us_TransportWingLeft
+    {
+        mesh = vehicles/Supplies4Us_TransportWingLeft,
+        shader = vehicle,
+        static = true,
+        scale = 1.0,
+    }
+    model Supplies4Us_TransportWingRight
+    {
+        mesh = vehicles/Supplies4Us_TransportWingRight,
+        shader = vehicle,
+        static = true,
+        scale = 1.0,
+    }
+    model Supplies4Us_Recon
+    {
+        mesh = vehicles/Supplies4Us_Recon,
+        shader = vehicle,
+        static = true,
+        scale = 1.0,
+    }
+    model Supplies4Us_ReconWing
+    {
+        mesh = vehicles/Supplies4Us_ReconWing,
+        shader = vehicle,
+        static = true,
+        scale = 1.0,
+    }
+}

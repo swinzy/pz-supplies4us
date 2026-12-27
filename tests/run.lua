@@ -11,13 +11,14 @@ local function read(command)
     return text
 end
 local scripts = read("cat $(find '" .. media .. "/scripts' -name '*.txt')"):gsub("\r", "")
+scripts = scripts .. read("cat $(find '" .. root .. "scripts' -name '*.txt')")
 local outfits = io.open(media .. "/clothing/clothing.xml"):read("*a")
 
 math.randomseed(1)
 function isClient() return false end
 function ZombRand(a, b) if b then return math.random(a, b - 1) end return math.random(0, a - 1) end
 function ZombRandFloat(a, b) return a + math.random() * (b - a) end
-function require(name) if name:find("^Supplies4UsLoot") then dofile(root .. "lua/server/" .. name .. ".lua") end end
+function require(name) if name:find("^Supplies4Us") then dofile(root .. "lua/server/" .. name .. ".lua") end end
 local realPrint, output = print, {}
 function print(text) output[#output + 1] = text end
 Events = setmetatable({}, { __index = function(t, k) t[k] = { Add = function(f) t[k .. "Handler"] = f end } return t[k] end })
@@ -44,6 +45,8 @@ for name, body in io.open(root .. "sandbox-options.txt"):read("*a"):gmatch("opti
     options[name] = tonumber(value) or value
     if value == "true" or value == "false" then options[name] = value == "true" end
 end
+local worldHours = 100
+function getGameTime() return { getWorldAgeHours = function() return worldHours end } end
 local events = {}
 OpenSupplies = { register = function(name, definition) events[name] = definition return true end }
 dofile(root .. "lua/server/Supplies4Us.lua")
@@ -64,17 +67,30 @@ end
 function getScriptManager() return { getItem = function(_, name) return exists("item", name) or nil end } end
 
 local unknown = {}
+local function checkItems(items)
+    for _, item in ipairs(items or {}) do
+        local name = type(item) == "table" and item[1] or item
+        if not exists("item", name) then unknown[name] = true end
+        if type(item) == "table" then checkItems(item.contains) end
+    end
+end
 for _, event in pairs(events) do
-    for _ = 1, 300 do
-        local what = event.what({ data = { crash = "Side" } })
-        for _, vehicle in ipairs(what.vehicles) do
-            for _, entry in ipairs(vehicle.script) do
+    for i = 1, 300 do
+        local what = event.what({ worldHours = 100, data = { crash = "Side", plane = i % 2 == 0 and "Transport" or "Recon" } })
+        for _, kind in ipairs({ "supplies", "groundItems", "corpses" }) do
+            for _, spec in ipairs(what[kind] or {}) do checkItems(spec.items) end
+        end
+        for _, vehicle in ipairs(what.vehicles or {}) do
+            for _, entry in ipairs(type(vehicle.script) == "string" and { { vehicle.script, 1 } } or vehicle.script) do
                 if not exists("vehicle", entry[1]) or entry[2] <= 0 then unknown[entry[1]] = true end
             end
         end
-        for _, group in ipairs(what.zombies) do
-            if not outfits:find("<m_Name>" .. group.outfit .. "</m_Name>", 1, true) then unknown[group.outfit] = true end
-            if group.count < 1 then unknown.count = true end
+        local people = {}
+        for _, group in ipairs(what.zombies) do table.insert(people, group) end
+        for _, group in ipairs(what.corpses or {}) do table.insert(people, group) end
+        for _, group in ipairs(people) do
+            if group.outfit and not outfits:find("<m_Name>" .. group.outfit .. "</m_Name>", 1, true) then unknown[group.outfit] = true end
+            if (group.count or 1) < 1 then unknown.count = true end
         end
     end
 end
@@ -140,4 +156,48 @@ check("each mistake is logged once with its line: " .. #output, #output == 5 and
 files["loot.txt"] = "[CarCrash]\n"
 check("an empty section means no items", #Supplies4UsLootFile.getList("carCrash") == 0
     and #events["Supplies4Us.CarCrash"].what({ data = { crash = "Single" } }).vehicles[1].items == 0)
+
+-- Planes.
+local plane = events["Supplies4Us.PlaneCrash"]
+local days = plane.when.randomDays
+check("planes: one in 3 days, then fewer, then none", days(1) == 3 and days(20) == 3 and days(40) == 5.5 and days(59) < 8 and days(60) == nil)
+check("false reports only after the planes", events["Supplies4Us.FalseReport"].when.randomDays(59) == nil
+    and events["Supplies4Us.FalseReport"].when.randomDays(60) == 10 and events["Supplies4Us.FalseReport"].announce == "crash")
+where = plane.where()
+check("planes in fields, away from people", where.zones[1] == "FarmLand" and where.avoid.buildings == 30 and where.avoid.safehouses == 100)
+local large = 0
+for _ = 1, 2000 do
+    local _, data = plane.where()
+    if data.plane == "Transport" then large = large + 1 end
+end
+check("a third of the planes are large", math.abs(large - 700) < 100)
+local function countFires(age, kind)
+    worldHours = 100 + age
+    return #plane.what({ worldHours = 100, data = { plane = kind } }).fires
+end
+check("flames for a day, smoke for two", countFires(1, "Transport") == 7 and countFires(25, "Transport") == 2 and countFires(49, "Transport") == 0
+    and countFires(1, "Recon") == 4 and countFires(25, "Recon") == 1)
+local isDifferent = true
+for _ = 1, 200 do
+    local ground = plane.what({ worldHours = 100, data = { plane = "Recon" } }).groundItems
+    if ground[1].items[1][1] == ground[2].items[1][1] then isDifferent = false end
+end
+local guns = { Survey = 0, Explore = 0 }
+for _ = 1, 2000 do
+    local contents = plane.what({ worldHours = 100, data = { plane = "Recon" } })
+    local who = contents.corpses[1].outfit == "Camper" and "Explore" or "Survey"
+    local hasGun = false
+    local function look(items)
+        for _, item in ipairs(items) do
+            if item[1] == "Base.Pistol" or item[1] == "Base.Shotgun" or item[1] == "Base.HuntingRifle" then hasGun = true end
+            if item.contains then look(item.contains) end
+        end
+    end
+    look(contents.corpses[1].items)
+    for _, group in ipairs(contents.groundItems) do look(group.items) end
+    if hasGun then guns[who] = guns[who] + 1 end
+end
+check("explorers are armed, scouts hardly ever: " .. guns.Explore .. ", " .. guns.Survey, guns.Explore > 500 and guns.Survey < 200)
+check("two different bags", isDifferent)
+check("the explosion can be turned off", #plane.sounds() == 2 and (function() options.PlaneSound = false return #plane.sounds() end)() == 1)
 if failed > 0 then os.exit(1) end

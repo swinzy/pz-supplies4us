@@ -1,0 +1,123 @@
+module Base
+{
+    vehicle Supplies4UsTransportFrontBurnt
+    {
+        neverSpawnKey = true,
+        model
+        {
+            file = Supplies4Us_TransportFront,
+            scale = 1.0,
+            offset = 0.0 0.0 0.0,
+        }
+        skin
+        {
+            texture = Vehicles/supplies4us_transportfront,
+        }
+        extents = 2.9 2.6 8.0,
+        physicsChassisShape = 2.9 2.6 8.0,
+        mass = 5000,
+        centerOfMassOffset = 0.0 1.3 0.0,
+        shadowExtents = 2.9 8.0,
+        shadowOffset = 0.0 0.0,
+    }
+    vehicle Supplies4UsTransportTailBurnt
+    {
+        neverSpawnKey = true,
+        model
+        {
+            file = Supplies4Us_TransportTail,
+            scale = 1.0,
+            offset = 0.0 0.0 0.0,
+        }
+        skin
+        {
+            texture = Vehicles/supplies4us_transporttail,
+        }
+        extents = 2.7 2.4 7.6,
+        physicsChassisShape = 2.7 2.4 7.6,
+        mass = 5000,
+        centerOfMassOffset = 0.0 1.2 0.0,
+        shadowExtents = 2.7 7.6,
+        shadowOffset = 0.0 0.0,
+    }
+    vehicle Supplies4UsTransportWingLeftBurnt
+    {
+        neverSpawnKey = true,
+        model
+        {
+            file = Supplies4Us_TransportWingLeft,
+            scale = 1.0,
+            offset = 0.0 0.0 0.0,
+        }
+        skin
+        {
+            texture = Vehicles/supplies4us_transportwingleft,
+        }
+        extents = 2.3 1.0 6.4,
+        physicsChassisShape = 2.3 1.0 6.4,
+        mass = 5000,
+        centerOfMassOffset = 0.0 0.5 0.0,
+        shadowExtents = 2.3 6.4,
+        shadowOffset = 0.0 0.0,
+    }
+    vehicle Supplies4UsTransportWingRightBurnt
+    {
+        neverSpawnKey = true,
+        model
+        {
+            file = Supplies4Us_TransportWingRight,
+            scale = 1.0,
+            offset = 0.0 0.0 0.0,
+        }
+        skin
+        {
+            texture = Vehicles/supplies4us_transportwingright,
+        }
+        extents = 2.3 1.0 4.2,
+        physicsChassisShape = 2.3 1.0 4.2,
+        mass = 5000,
+        centerOfMassOffset = 0.0 0.5 0.0,
+        shadowExtents = 2.3 4.2,
+        shadowOffset = 0.0 0.0,
+    }
+    vehicle Supplies4UsReconBurnt
+    {
+        neverSpawnKey = true,
+        model
+        {
+            file = Supplies4Us_Recon,
+            scale = 1.0,
+            offset = 0.0 0.0 0.0,
+        }
+        skin
+        {
+            texture = Vehicles/supplies4us_recon,
+        }
+        extents = 1.3 1.6 6.8,
+        physicsChassisShape = 1.3 1.6 6.8,
+        mass = 5000,
+        centerOfMassOffset = 0.0 0.8 0.0,
+        shadowExtents = 1.3 6.8,
+        shadowOffset = 0.0 0.0,
+    }
+    vehicle Supplies4UsReconWingBurnt
+    {
+        neverSpawnKey = true,
+        model
+        {
+            file = Supplies4Us_ReconWing,
+            scale = 1.0,
+            offset = 0.0 0.0 0.0,
+        }
+        skin
+        {
+            texture = Vehicles/supplies4us_reconwing,
+        }
+        extents = 1.4 0.5 4.1,
+        physicsChassisShape = 1.4 0.5 4.1,
+        mass = 5000,
+        centerOfMassOffset = 0.0 0.25 0.0,
+        shadowExtents = 1.4 4.1,
+        shadowOffset = 0.0 0.0,
+    }
+}

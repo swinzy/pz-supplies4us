@@ -1,4 +1,4 @@
--- Lets the server owner choose what survivors carried, in a text file of the mod's own storage folder:
+-- Lets the server owner choose what people and planes carried, in a text file of the mod's own storage folder:
 -- Zomboid/mod_storage/supplies4us/loot.txt
 if isClient() then return end
 
@@ -10,15 +10,25 @@ local FILE = "loot.txt"
 local EXAMPLE_FILE = "loot.example.txt"
 
 -- Sections of the file, and their lists in Supplies4UsLoot.
-local SECTIONS = { { "CarCrash", "carCrash" }, { "LostGroup", "group" } }
+local SECTIONS = {
+    { "CarCrash", "carCrash" }, { "LostGroup", "group" },
+    { "PlaneMedical", "planeMedical" }, { "PlaneWeapons", "planeWeapons" }, { "PlaneGoods", "planeGoods" },
+    { "PlaneParts", "planeParts" }, { "PlaneDebris", "planeDebris" }, { "PlaneCrew", "planeCrew" },
+    { "Scout", "scout" }, { "ScoutBody", "scoutBody" }, { "ScoutFirstAid", "scoutFirstAid" },
+    { "Explorer", "explorer" }, { "ExplorerBody", "explorerBody" },
+}
 
 local HELP = {
-    "# What survivors carried. This is an example with the mod's own lists, written again at every start.",
+    "# What people and planes carried. This is an example with the mod's own lists, written again at every start.",
     "# To use your own: copy this file, name the copy loot.txt, and change that one.",
     "# Changes count for the next event, without a restart.",
     "#",
     "# Item = chance in percent, number of items. For example:",
     "#   Base.WaterBottle = 70, 1-3",
+    "# PlaneMedical, PlaneWeapons, PlaneGoods and PlaneParts: a large plane carried one of these, in each of its crates.",
+    "# PlaneDebris lies around it. PlaneCrew is on the bodies. Scout or Explorer flew the small plane, with the",
+    "# things of ScoutBody or ExplorerBody on them.",
+    "# ScoutFirstAid is in the first aid kit that a scout may have.",
     "# A section that you leave out keeps the mod's own list. An empty section means no items.",
 }
 
@@ -96,7 +106,7 @@ local function readAndLog()
 end
 
 --- The owner's list, or else the mod's own.
--- @param name "carCrash" or "group"
+-- @param name of a list in Supplies4UsLoot
 function Supplies4UsLootFile.getList(name)
     local ok, lists = pcall(readAndLog)
     if not ok then
@@ -104,6 +114,17 @@ function Supplies4UsLootFile.getList(name)
         lists = nil
     end
     return lists and lists[name] or Supplies4UsLoot[name]
+end
+
+--- Rolls the dice for each item of a list. Returns the items for OpenSupplies.
+function Supplies4UsLootFile.pick(name, multiplier)
+    local items = {}
+    for _, entry in ipairs(Supplies4UsLootFile.getList(name)) do
+        if ZombRandFloat(0, 100) < entry[2] * multiplier then
+            table.insert(items, { entry[1], ZombRand(entry[3], entry[4] + 1) })
+        end
+    end
+    return items
 end
 
 local function writeExample()

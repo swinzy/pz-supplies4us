@@ -1,8 +1,14 @@
 #!/bin/bash
 # Starts ten events of each kind on a real dedicated server, loads their places and shows what was placed.
-# Usage: TEST_SESSION=<name> tests/server/run.sh <pztest> <OpenSupplies folder>
+# Usage: TEST_SESSION=<name> tests/server/run.sh <pztest> <OpenSupplies folder> [survivors|planes]
 # pztest is a tool that starts and stops a test server; it is not part of this repository.
 set -u
+if [ $# -eq 2 ]; then
+    RESULT=0
+    for kind in survivors planes; do "$0" "$@" "$kind" || RESULT=1; done
+    exit $RESULT
+fi
+KIND=$3
 PZTEST=$(realpath "$1"); ENGINE=$(realpath "$2"); HERE=$(realpath "$(dirname "$0")"); ROOT=$(realpath "$HERE/../..")
 SESSION=${TEST_SESSION:?set it to the name that pztest shows as the user of the server}
 STORAGE=$(dirname "$PZTEST")/auto/data/mod_storage/supplies4us
@@ -12,7 +18,7 @@ finish() {
     rm -rf "$WORK"
 }
 trap finish EXIT
-fail() { echo "FAIL: $*"; grep -E "\[(Check|OpenSupplies)\]" "$LOG" | tail -30 | cut -c1-250; exit 1; }
+fail() { echo "[$KIND] FAIL: $*"; grep -E "\[(Check|OpenSupplies)\]" "$LOG" | tail -30 | cut -c1-250; exit 1; }
 wait_for() {
     for _ in $(seq 160); do
         [ "$(grep -cE -- "$1" "$LOG")" -ge "$2" ] && return
@@ -21,8 +27,10 @@ wait_for() {
     fail "timeout waiting for: $1"
 }
 mkdir -p "$WORK/classes"
+cp -r "$HERE/Supplies4UsCheck" "$WORK/"
+echo "return \"$KIND\"" > "$WORK/Supplies4UsCheck/42/media/lua/server/Supplies4UsCheckKind.lua"
 javac --release 21 -d "$WORK/classes" "$ENGINE/tests/server/AreaLoader.java" || exit 1
-"$PZTEST" start auto $SESSION "$ENGINE/Contents/mods/OpenSupplies" "$ROOT/Contents/mods/Supplies4Us" "$HERE/Supplies4UsCheck" \
+"$PZTEST" start auto $SESSION "$ENGINE/Contents/mods/OpenSupplies" "$ROOT/Contents/mods/Supplies4Us" "$WORK/Supplies4UsCheck" \
     --classpath "$WORK/classes" --main AreaLoader -D area.file="$WORK/area" > "$WORK/start" 2>&1 \
     || { tail -5 "$WORK/start"; echo "FAIL: server not started"; exit 1; }
 IS_OURS=1
@@ -38,13 +46,14 @@ wait_for "Check\] Supplies4Us|Supplies4Us.* (waits|cancelled)" 30
 grep -E "Check\] Supplies4Us|OpenSupplies\].*(waits|no room|skipped|failed|trunk|misses|cancelled)" "$LOG" | sed 's/.*> //'
 if grep -E "OpenSupplies.*lua:[0-9]+|Supplies4Us.*lua:[0-9]+|attempted" "$LOG" | head -5 | grep .; then fail "errors in the log"; fi
 COMPLETE=$(grep -E "Check\] Supplies4Us" "$LOG" | grep -c "complete=true")
-echo "complete: $COMPLETE of 30"
+echo "[$KIND] complete: $COMPLETE of 30"
 EXAMPLE=$STORAGE/loot.example.txt
 [ "$(grep -c " = " "$EXAMPLE")" -ge 50 ] || fail "no example of the list of items"
 echo "example: $(grep -c "^Base" "$EXAMPLE") items; first: $(grep -m1 "^Base" "$EXAMPLE")"
 [ "$COMPLETE" -ge 27 ] || fail "too many incomplete events"
 grep -q "loot.txt: skipped line 4, no such item: Base.NoSuchThing" "$LOG" || fail "the mistake in the owner's file was not logged"
+[ "$KIND" = planes ] && { echo "[planes] PASS"; exit 0; }
 AXES=$(grep -E "Check\] Supplies4Us.LostGroup" "$LOG" | grep -cE "axes=([7-9]|1[0-9])")
 echo "groups with the owner's items: $AXES of 10"
 [ "$AXES" = 10 ] || fail "the owner's file was not used"
-echo PASS
+echo "[$KIND] PASS"

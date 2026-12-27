@@ -1,9 +1,10 @@
--- Supplies4Us: survivors who did not make it. OpenSupplies does the rest.
+-- Supplies4Us: planes that came down, and survivors who did not make it. OpenSupplies does the rest.
 if isClient() then return end
 
 require "OpenSupplies"
 require "Supplies4UsLoot"
 require "Supplies4UsLootFile"
+require "Supplies4UsPlanes"
 
 -- Read when an event needs them: the options are not final while the files load.
 local function getOptions() return SandboxVars.Supplies4Us end
@@ -32,26 +33,19 @@ local function readVehicles(text)
     return vehicles
 end
 
-local function getSurvivorPlace()
+-- 'who': the first word of the options, "Survivor" or "Plane".
+local function getPlace(who)
     local options = getOptions()
-    local avoid = {}
-    if options.SurvivorBuildingDistance > 0 then avoid.buildings = options.SurvivorBuildingDistance end
-    if options.SurvivorSafehouseDistance > 0 then avoid.safehouses = options.SurvivorSafehouseDistance end
-    return { zones = split(options.SurvivorZones), avoid = avoid }
+    local buildings, safehouses = options[who .. "BuildingDistance"], options[who .. "SafehouseDistance"]
+    return {
+        zones = split(options[who .. "Zones"]),
+        avoid = { buildings = buildings > 0 and buildings or nil, safehouses = safehouses > 0 and safehouses or nil },
+    }
 end
 
--- 'name': a list of Supplies4UsLoot.
-local function pickLoot(name)
-    local list = Supplies4UsLootFile.getList(name)
-    local multiplier = getOptions().SurvivorLoot
-    local items = {}
-    for _, entry in ipairs(list) do
-        if ZombRandFloat(0, 100) < entry[2] * multiplier then
-            table.insert(items, { entry[1], ZombRand(entry[3], entry[4] + 1) })
-        end
-    end
-    return items
-end
+local function getSurvivorPlace() return getPlace("Survivor") end
+
+local function pickLoot(name) return Supplies4UsLootFile.pick(name, getOptions().SurvivorLoot) end
 
 local function pickCount(smallest, largest)
     return math.max(1, math.floor(ZombRand(smallest, largest + 1) * getOptions().SurvivorZombies + 0.5))
@@ -168,4 +162,63 @@ OpenSupplies.register("Supplies4Us.LostGroup", {
             } },
         }
     end,
+})
+
+-- Planes stop falling at the late day. The interval grows from the first to the second option until then.
+local PLANES_DECLINE_DAY = 20
+
+local function getPlaneInterval(day)
+    local options = getOptions()
+    if day >= options.LateDay then return nil end
+    local early, late = options.PlaneDays, options.PlaneDaysLate
+    if early <= 0 or late <= 0 or day <= PLANES_DECLINE_DAY then return early end
+    return early + (late - early) * (day - PLANES_DECLINE_DAY) / (options.LateDay - PLANES_DECLINE_DAY)
+end
+
+local planes = { Transport = Supplies4UsPlanes.getTransport, Recon = Supplies4UsPlanes.getRecon }
+
+local function getPlanePlace() return getPlace("Plane") end
+
+-- Everybody hears it when it happens. The dead nearby follow when the place is loaded, as if they had heard it too.
+local function getPlaneSounds()
+    local sounds = { { when = "placed", attracts = 80 } }
+    if getOptions().PlaneSound then
+        table.insert(sounds, { sound = "PipeBombExplode", when = "started", distance = "all" })
+    end
+    return sounds
+end
+
+OpenSupplies.register("Supplies4Us.PlaneCrash", {
+    when = { randomDays = getPlaneInterval },
+    where = function()
+        local isTransport = ZombRandFloat(0, 100) < getOptions().TransportChance
+        return getPlanePlace(), { plane = isTransport and "Transport" or "Recon" }
+    end,
+    what = function(event)
+        return (event.data and planes[event.data.plane] or planes.Recon)(event)
+    end,
+    sounds = getPlaneSounds,
+    announce = "crash",
+})
+
+for name, getContents in pairs(planes) do
+    OpenSupplies.register("Supplies4Us.PlaneCrash." .. name, {
+        where = getPlanePlace,
+        what = getContents,
+        sounds = getPlaneSounds,
+        announce = "crash",
+    })
+end
+
+-- Later on, mods that announce crashes, such as a radio station, are told of some that never happened.
+OpenSupplies.register("Supplies4Us.FalseReport", {
+    when = {
+        randomDays = function(day)
+            local options = getOptions()
+            return day >= options.LateDay and options.FalseReportDays or nil
+        end,
+    },
+    where = getPlanePlace,
+    what = Supplies4UsPlanes.getFalseReport,
+    announce = "crash",
 })
