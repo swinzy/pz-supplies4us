@@ -218,6 +218,21 @@ check("a crew of four, from all dead to all risen", not crews.wrong and crews[0]
 check("four soldiers or none", teams[0] > 200 and teams[4] > 200 and teams[0] + teams[4] == 500)
 check("nobody comes to a small plane", isQuiet)
 check("two different bags", isDifferent)
+local function countAttracted(contents)
+    local count = 0
+    for _, group in ipairs(contents.zombies) do if not group.outfit then count = count + group.count end end
+    return count
+end
+local function getAttracted(multiplier)
+    options.PlaneZombies = multiplier
+    return countAttracted(plane.what({ worldHours = 100, data = { plane = "Transport" } })),
+        countAttracted(events["Supplies4Us.FalseReport"].what({ worldHours = 100 }))
+end
+local atCrash, atReport = getAttracted(0)
+check("a multiplier of 0: the noise attracts nobody", atCrash == 0 and atReport == 0)
+atCrash, atReport = getAttracted(0.01)
+check("a tiny multiplier leaves one", atCrash == 1 and atReport == 1)
+options.PlaneZombies = 1
 local function countSounds(kind) return #plane.sounds({ data = { plane = kind } }) end
 local function getReach(kind) return plane.sounds({ data = { plane = kind } })[1].attracts end
 check("a large plane attracts the dead from farther", countSounds("Transport") == 2 and countSounds("Recon") == 2 and getReach("Transport") > getReach("Recon"))

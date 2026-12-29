@@ -15,7 +15,9 @@ local function getOptions() return SandboxVars.Supplies4Us end
 local function pickOne(list) return list[ZombRand(#list) + 1] end
 
 local function pickCount(smallest, largest)
-    return math.max(1, math.floor(ZombRand(smallest, largest + 1) * getOptions().PlaneZombies + 0.5))
+    local multiplier = getOptions().PlaneZombies
+    if multiplier <= 0 then return 0 end
+    return math.max(1, math.floor(ZombRand(smallest, largest + 1) * multiplier + 0.5))
 end
 
 local function pickLoot(name) return Supplies4UsLootFile.pick(name, getOptions().PlaneLoot) end
