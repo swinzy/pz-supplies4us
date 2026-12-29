@@ -113,7 +113,34 @@ options.GroupVehicles, options.SurvivorLoot, options.SurvivorZombies = "Some.Van
 local what = events["Supplies4Us.LostGroup"].what()
 local list = what.vehicles[1].script
 check("vehicle list with and without weight", #list == 2 and list[1][1] == "Some.Van" and list[1][2] == 1 and list[2][2] == 2.5)
-check("multipliers of 0: no belongings, one zombie with the key", #what.vehicles[1].items == 0 and what.zombies[1].count == 1)
+check("a multiplier of 0: no belongings", #what.vehicles[1].items == 0)
+-- Counts the zombies, and checks that each vehicle has exactly one key, on somebody who is there.
+local function getSurvivors(name, crash)
+    local contents = events[name].what({ data = { crash = crash } })
+    local keys, zombies, isRight = {}, 0, true
+    for _, kind in ipairs({ "corpses", "zombies" }) do
+        for _, group in ipairs(contents[kind] or {}) do
+            if kind == "zombies" then zombies = zombies + group.count end
+            if group.keyFor and (group.count or 1) > 0 then keys[group.keyFor] = (keys[group.keyFor] or 0) + 1 end
+        end
+    end
+    for _, vehicle in ipairs(contents.vehicles) do if keys[vehicle.id] ~= 1 then isRight = false end end
+    return zombies, isRight, #(contents.corpses or {})
+end
+local function checkSurvivors(name, multiplier, smallest, largest, bodies)
+    options.SurvivorZombies = multiplier
+    local ok = true
+    for i, scene in ipairs({ { "CarCrash", "Single" }, { "CarCrash", "Side" }, { "LostGroup" } }) do
+        for _ = 1, 100 do
+            local zombies, isRight, corpses = getSurvivors("Supplies4Us." .. scene[1], scene[2])
+            if not isRight or zombies < smallest[i] or zombies > largest[i] or corpses ~= bodies[i] then ok = false end
+        end
+    end
+    check(name, ok)
+end
+checkSurvivors("no zombies if the owner wants, bodies have the keys", 0, { 0, 0, 0 }, { 0, 0, 0 }, { 1, 2, 1 })
+checkSurvivors("a tiny multiplier leaves one with each key", 0.01, { 1, 2, 1 }, { 1, 2, 1 }, { 0, 1, 0 })
+checkSurvivors("by default zombies have the keys", 1, { 2, 2, 5 }, { 4, 4, 9 }, { 0, 1, 0 })
 options.SurvivorLoot = 1
 local function getKinds(crash) return #events["Supplies4Us.CarCrash"].what({ data = { crash = crash } }).vehicles end
 local function countSide()

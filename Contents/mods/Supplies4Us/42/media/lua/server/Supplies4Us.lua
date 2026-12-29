@@ -48,7 +48,26 @@ local function getSurvivorPlace() return getPlace("Survivor") end
 local function pickLoot(name) return Supplies4UsLootFile.pick(name, getOptions().SurvivorLoot) end
 
 local function pickCount(smallest, largest)
-    return math.max(1, math.floor(ZombRand(smallest, largest + 1) * getOptions().SurvivorZombies + 0.5))
+    local multiplier = getOptions().SurvivorZombies
+    if multiplier <= 0 then return 0 end
+    return math.max(1, math.floor(ZombRand(smallest, largest + 1) * multiplier + 0.5))
+end
+
+-- Adds a group of zombies, one of them with the key of 'keyFor'. If the owner wants no zombies, a body has it.
+local function addSurvivors(contents, group, smallest, largest)
+    group.count = pickCount(smallest, largest)
+    if group.count > 0 then
+        table.insert(contents.zombies, group)
+        return
+    end
+    for _, body in ipairs(contents.corpses) do
+        if not body.keyFor then
+            body.keyFor = group.keyFor
+            return
+        end
+    end
+    group.count = 1
+    table.insert(contents.corpses, group)
 end
 
 local function pickOne(list) return list[ZombRand(#list) + 1] end
@@ -73,10 +92,9 @@ crashes.Single = {
     getContents = function()
         local car = newCrashedCar("car")
         car.items = pickLoot("carCrash")
-        return {
-            vehicles = { car },
-            zombies = { { outfit = pickOne(SURVIVOR_OUTFITS), count = pickCount(2, 4), keyFor = "car" } },
-        }
+        local contents = { vehicles = { car }, corpses = {}, zombies = {} }
+        addSurvivors(contents, { outfit = pickOne(SURVIVOR_OUTFITS), keyFor = "car" }, 2, 4)
+        return contents
     end,
 }
 
@@ -93,14 +111,15 @@ crashes.Side = {
         other.hits = "victim"
         other.smashed = "Front"
         victim.items = pickLoot("carCrash")
-        return {
+        local contents = {
             vehicles = { victim, other },
             corpses = { { outfit = pickOne(SURVIVOR_OUTFITS), at = { along = 2, across = isFromLeft and 1 or -1 }, blood = 10 } },
-            zombies = {
-                { outfit = pickOne(SURVIVOR_OUTFITS), count = pickCount(1, 2), keyFor = "victim", at = { along = 3 } },
-                { outfit = pickOne(SURVIVOR_OUTFITS), count = pickCount(1, 2), keyFor = "other", at = { along = -4, across = 3 } },
-            },
+            zombies = {},
         }
+        -- The victim's first: the body beside that car can have its key.
+        addSurvivors(contents, { outfit = pickOne(SURVIVOR_OUTFITS), keyFor = "victim", at = { along = 3 } }, 1, 2)
+        addSurvivors(contents, { outfit = pickOne(SURVIVOR_OUTFITS), keyFor = "other", at = { along = -4, across = 3 } }, 1, 2)
+        return contents
     end,
 }
 
@@ -146,7 +165,7 @@ OpenSupplies.register("Supplies4Us.LostGroup", {
     when = { randomDays = getInterval("GroupDays", "GroupDaysLate") },
     where = getSurvivorPlace,
     what = function()
-        return {
+        local contents = {
             vehicles = { {
                 id = "van",
                 script = readVehicles(getOptions().GroupVehicles),
@@ -155,12 +174,11 @@ OpenSupplies.register("Supplies4Us.LostGroup", {
                 fuel = ZombRandFloat(0.4, 0.9),
                 items = pickLoot("group"),
             } },
-            zombies = { {
-                outfit = pickOne({ "Evacuee", "Backpacker", "Camper", "Survivalist" }),
-                count = pickCount(5, 9),
-                keyFor = "van",
-            } },
+            corpses = {},
+            zombies = {},
         }
+        addSurvivors(contents, { outfit = pickOne({ "Evacuee", "Backpacker", "Camper", "Survivalist" }), keyFor = "van" }, 5, 9)
+        return contents
     end,
 })
 

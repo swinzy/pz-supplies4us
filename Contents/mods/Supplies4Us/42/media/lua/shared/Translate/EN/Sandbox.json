@@ -17,7 +17,7 @@
     "Sandbox_Supplies4Us_SurvivorSafehouseDistance": "Survivors: distance from safehouses",
     "Sandbox_Supplies4Us_SurvivorSafehouseDistance_tooltip": "In tiles. 0: anywhere.",
     "Sandbox_Supplies4Us_SurvivorZombies": "Survivors: zombies",
-    "Sandbox_Supplies4Us_SurvivorZombies_tooltip": "Multiplies the number of zombies. At least one remains.",
+    "Sandbox_Supplies4Us_SurvivorZombies_tooltip": "Multiplies the number of zombies. 0: none, a body has the key.",
     "Sandbox_Supplies4Us_SurvivorLoot": "Survivors: belongings",
     "Sandbox_Supplies4Us_SurvivorLoot_tooltip": "Multiplies the chance of each belonging.",
     "Sandbox_Supplies4Us_CrashVehicles": "Car crash: vehicles",

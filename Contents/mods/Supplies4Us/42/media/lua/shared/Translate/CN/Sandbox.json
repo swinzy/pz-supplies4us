@@ -17,7 +17,7 @@
     "Sandbox_Supplies4Us_SurvivorSafehouseDistance": "幸存者：离安全屋的距离",
     "Sandbox_Supplies4Us_SurvivorSafehouseDistance_tooltip": "单位：格。0：不限制。",
     "Sandbox_Supplies4Us_SurvivorZombies": "幸存者：僵尸数量倍数",
-    "Sandbox_Supplies4Us_SurvivorZombies_tooltip": "僵尸数量的倍数，至少留一只。",
+    "Sandbox_Supplies4Us_SurvivorZombies_tooltip": "僵尸数量的倍数。0：没有僵尸，钥匙在尸体上。",
     "Sandbox_Supplies4Us_SurvivorLoot": "幸存者：物品数量倍数",
     "Sandbox_Supplies4Us_SurvivorLoot_tooltip": "每样物品出现机会的倍数。",
     "Sandbox_Supplies4Us_CrashVehicles": "车祸：车辆",
