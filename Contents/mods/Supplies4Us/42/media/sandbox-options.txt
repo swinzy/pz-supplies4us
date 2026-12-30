@@ -247,3 +247,11 @@ option Supplies4Us.FalseReportDays
 	page = Supplies4Us,
 	translation = Supplies4Us_FalseReportDays,
 }
+
+option Supplies4Us.PrepareRemoval
+{
+	type = boolean,
+	default = false,
+	page = Supplies4Us,
+	translation = Supplies4Us_PrepareRemoval,
+}

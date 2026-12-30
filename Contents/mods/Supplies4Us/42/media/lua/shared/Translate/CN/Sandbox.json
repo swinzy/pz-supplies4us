@@ -51,5 +51,7 @@
     "Sandbox_Supplies4Us_PlaneSound": "坠机：爆炸声",
     "Sandbox_Supplies4Us_PlaneSound_tooltip": "所有玩家不论多远都能听到。",
     "Sandbox_Supplies4Us_FalseReportDays": "虚假坠机报告：平均间隔（天）",
-    "Sandbox_Supplies4Us_FalseReportDays_tooltip": "从后期开始，给会播报坠机的 mod 用，那里只有僵尸。0：没有。"
+    "Sandbox_Supplies4Us_FalseReportDays_tooltip": "从后期开始，给会播报坠机的 mod 用，那里只有僵尸。0：没有。",
+    "Sandbox_Supplies4Us_PrepareRemoval": "准备卸载",
+    "Sandbox_Supplies4Us_PrepareRemoval_tooltip": "卸载 mod 前打开。不再有新事件，玩家所到之处，残骸和火会消失。"
 }

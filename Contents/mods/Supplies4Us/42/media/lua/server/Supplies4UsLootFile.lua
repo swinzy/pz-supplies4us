@@ -141,6 +141,15 @@ local function writeExample()
     writer:close()
 end
 
+--- Before the mod is removed. The owner's own file stays.
+function Supplies4UsLootFile.deleteExample()
+    local ok, problem = pcall(function()
+        local storage = getModStorage("Supplies4Us")
+        if storage:exists(EXAMPLE_FILE) then storage:delete(EXAMPLE_FILE) end
+    end)
+    if not ok then print("[Supplies4Us] " .. EXAMPLE_FILE .. " not deleted: " .. tostring(problem)) end
+end
+
 -- At the start, so that the owner sees mistakes before the first event.
 local function start()
     local ok, problem = pcall(writeExample)

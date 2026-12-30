@@ -56,7 +56,7 @@ These are averages. Planes come down in open fields, away from buildings and saf
 - Multiplayer: the server and every player need both mods.
 - Can be added to an existing save.
 - In the game: English and Simplified Chinese.
-- Please do not leave during the flight: if you remove the mod from a world, wrecks that lie there may turn into other burnt vehicles.
+- Please do not leave during the flight: if you remove the mod from a world, every wreck that still lies there becomes some burnt car, for good. Turn on [Prepare for removal](#removing-the-mod) first.
 
 Thank you for choosing us. It was not as if you had a choice.\
 *Supplies4Us. We have landed.*
@@ -80,6 +80,14 @@ It counts for the next event, without a restart. Sections that you leave out kee
 An admin can start each event by hand: right-click on the world, then **OpenSupplies**.
 
 **False reports:** from day 60 on, mods that announce crashes, such as [State Emergency Network](https://steamcommunity.com/sharedfiles/filedetails/?id=3863207125), are told of some that never happened. Only zombies are there. Without such a mod, nobody hears of them. They can be turned off.
+
+### Removing the mod
+
+1. Turn on the sandbox option **Prepare for removal**. There are no new events, those that wait are cancelled, and wrecks and their fires vanish where players go.
+2. An admin right-clicks on the world: **Supplies4Us: wrecks left** lists the places that nobody has been to since, and takes you there.
+3. When no known wrecks are left, remove the mod.
+
+Wrecks from before version 0.1.3 are only listed once somebody has been near them again. Cars, bodies, zombies and items are the game's own and stay.
 
 ## For modders
 

@@ -31,7 +31,7 @@ description=[*] For Build 42 (42.23.0 or newer). Single player and multiplayer. 
 description=[*] [b]Needs [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3864604039]OpenSupplies[/url][/b]. The server and every player need both.
 description=[*] A plane every 3 days on average, fewer later, none after day 60. All of it can be changed in the sandbox options.
 description=[*] Server owners can write their own lists of items.
-description=[*] Do not remove the mod during the flight: wrecks may turn into other burnt vehicles.
+description=[*] Do not remove the mod during the flight: wrecks become random burnt cars, for good. Turn on the sandbox option "Prepare for removal" first.
 description=[/list]
 description=
 description=Source code: https://github.com/swinzy/pz-supplies4us . Licence of the code: MIT. The poster and icon keep all rights.
@@ -68,7 +68,7 @@ description=[*] 适用于 Build 42（42.23.0 或更新）。单人、多人都�
 description=[*] [b]需要 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3864604039]OpenSupplies[/url][/b]。服务器和每个玩家都要装这两个模组。
 description=[*] 平均 3 天一架飞机，之后越来越少，第 60 天起不再有。这些都能在沙盒选项里改。
 description=[*] 服主可以自己写物品清单。
-description=[*] 飞行途中请勿卸载：残骸可能会变成别的烧毁车辆。
+description=[*] 飞行途中请勿卸载：残骸会变成随机的烧毁汽车，而且变不回来。请先打开沙盒选项“准备卸载”。
 description=[/list]
 description=
 description=源码： https://github.com/swinzy/pz-supplies4us 。代码许可证：MIT。海报和图标保留所有权利。

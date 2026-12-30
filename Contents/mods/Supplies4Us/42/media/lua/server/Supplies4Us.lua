@@ -5,12 +5,14 @@ require "OpenSupplies"
 require "Supplies4UsLoot"
 require "Supplies4UsLootFile"
 require "Supplies4UsPlanes"
+require "Supplies4UsRemoval"
 
 -- Read when an event needs them: the options are not final while the files load.
 local function getOptions() return SandboxVars.Supplies4Us end
 
 local function getInterval(early, late)
     return function(day)
+        if Supplies4UsRemoval.isActive() then return nil end
         local options = getOptions()
         -- 0 means none, as in the engine.
         return day < options.LateDay and options[early] or options[late]
@@ -187,7 +189,7 @@ local PLANES_DECLINE_DAY = 20
 
 local function getPlaneInterval(day)
     local options = getOptions()
-    if day >= options.LateDay then return nil end
+    if day >= options.LateDay or Supplies4UsRemoval.isActive() then return nil end
     local early, late = options.PlaneDays, options.PlaneDaysLate
     if early <= 0 or late <= 0 or day <= PLANES_DECLINE_DAY then return early end
     return early + (late - early) * (day - PLANES_DECLINE_DAY) / (options.LateDay - PLANES_DECLINE_DAY)
@@ -235,7 +237,7 @@ OpenSupplies.register("Supplies4Us.FalseReport", {
     when = {
         randomDays = function(day)
             local options = getOptions()
-            return day >= options.LateDay and options.FalseReportDays or nil
+            return day >= options.LateDay and not Supplies4UsRemoval.isActive() and options.FalseReportDays or nil
         end,
     },
     where = getPlanePlace,

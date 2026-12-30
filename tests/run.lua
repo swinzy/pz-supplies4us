@@ -32,6 +32,8 @@ function getModStorage()
             for line in (files[name] .. "\n"):gmatch("(.-)\r?\n") do lines[#lines + 1] = line end
             return { readLine = function() i = i + 1 return lines[i] end, close = function() end }
         end,
+        exists = function(_, name) return files[name] ~= nil end,
+        delete = function(_, name) files[name] = nil end,
         writer = function(_, name)
             files[name] = ""
             return { write = function(_, text) files[name] = files[name] .. text end, close = function() end }
@@ -265,4 +267,49 @@ local function getReach(kind) return plane.sounds({ data = { plane = kind } })[1
 check("a large plane attracts the dead from farther", countSounds("Transport") == 2 and countSounds("Recon") == 2 and getReach("Transport") > getReach("Recon"))
 options.PlaneSound = false
 check("the explosion can be turned off", countSounds("Transport") == 1 and countSounds("Recon") == 1)
+
+-- Preparing for removal.
+local saved = {}
+ModData = {
+    exists = function(name) return saved[name] ~= nil end,
+    getOrCreate = function(name) saved[name] = saved[name] or {} return saved[name] end,
+    remove = function(name) saved[name] = nil end,
+}
+local cancelled, isFar, fires = {}, true, 3
+OpenSupplies.getPending = function() return { { id = 1, type = "Supplies4Us.LostGroup" }, { id = 2, type = "Other.Event" } } end
+OpenSupplies.cancel = function(id) cancelled[#cancelled + 1] = id end
+OpenSuppliesFlames = { find = function(square) return square.x == 500 and square.y == 500 and fires > 0 and "fire" or nil end }
+function getSquare(x, y)
+    if isFar and x > 900 then return nil end
+    return { x = x, y = y, transmitRemoveItemFromSquare = function() fires = 0 end }
+end
+local function newVehicle(id, script, x, y)
+    local vehicle = { isGone = false, isRemoved = false }
+    function vehicle.getScriptName() return script end
+    function vehicle.getSqlId() return id end
+    function vehicle.getX() return x end
+    function vehicle.getY() return y end
+    function vehicle:isRemovedFromWorld() return self.isGone end
+    function vehicle:permanentlyRemove() self.isRemoved, self.isGone = true, true end
+    Events.OnSpawnVehicleStartHandler(vehicle)
+    return vehicle
+end
+local near, car = newVehicle(1, "Base.Supplies4UsReconBurnt", 505, 505), newVehicle(2, "Base.VanBurnt", 506, 506)
+local wing, far = newVehicle(3, "Base.Supplies4UsReconWingBurnt", 508, 505), newVehicle(4, "Base.Supplies4UsReconBurnt", 1000, 1000)
+Events.EveryOneMinuteHandler()
+far.isGone = true
+Events.EveryOneMinuteHandler()
+check("wrecks are remembered, and nothing vanishes unasked", #Supplies4UsRemoval.getPlaces() == 2 and not near.isRemoved and #cancelled == 0 and fires == 3)
+options.PrepareRemoval, files["loot.example.txt"] = true, "x"
+Events.EveryOneMinuteHandler()
+check("wrecks and their fires vanish, other vehicles stay", near.isRemoved and wing.isRemoved and not car.isRemoved and fires == 0)
+check("only the events of this mod are cancelled, the example is deleted", #cancelled == 1 and cancelled[1] == 1 and files["loot.example.txt"] == nil)
+local left = Supplies4UsRemoval.getPlaces()
+check("the far one is still listed", #left == 1 and left[1].x == 1000)
+check("no new events", days(1) == nil and crash(1) == nil and group(60) == nil and events["Supplies4Us.FalseReport"].when.randomDays(60) == nil)
+isFar = false
+Events.EveryOneMinuteHandler()
+check("nothing of the mod is left in the saved data", saved.Supplies4Us == nil and #Supplies4UsRemoval.getPlaces() == 0)
+options.PrepareRemoval = false
+check("events come back if it is turned off", days(1) == 3)
 if failed > 0 then os.exit(1) end

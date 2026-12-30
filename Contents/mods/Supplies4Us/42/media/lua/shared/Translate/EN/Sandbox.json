@@ -51,5 +51,7 @@
     "Sandbox_Supplies4Us_PlaneSound": "Plane crash: sound",
     "Sandbox_Supplies4Us_PlaneSound_tooltip": "Everybody hears the crash, wherever they are.",
     "Sandbox_Supplies4Us_FalseReportDays": "False crash reports: days between",
-    "Sandbox_Supplies4Us_FalseReportDays_tooltip": "From the late day on, for mods that announce crashes. Only zombies are there. 0: none."
+    "Sandbox_Supplies4Us_FalseReportDays_tooltip": "From the late day on, for mods that announce crashes. Only zombies are there. 0: none.",
+    "Sandbox_Supplies4Us_PrepareRemoval": "Prepare for removal",
+    "Sandbox_Supplies4Us_PrepareRemoval_tooltip": "For removing the mod. No new events, and wrecks and fires vanish where players go."
 }
