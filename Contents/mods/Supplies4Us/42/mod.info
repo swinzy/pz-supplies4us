@@ -5,5 +5,5 @@ author=Stephen Zhang
 poster=poster.png
 icon=icon.png
 require=\OpenSupplies
-modversion=0.1.2
+modversion=0.1.3
 versionMin=42.23.0
